@@ -14,7 +14,7 @@ DIMER pipeline for **ConvNeXt V2 Tiny** (`facebook/convnextv2-tiny-1k-224`), a p
 - Upstream task: single-label classification over the 1000 ImageNet-1k classes
 - Repository adaptation: bounded gradient fine-tuning of a new head, with the whole network trained by default or the convolutional backbone frozen
 - Executed artifact: `model.safetensors`; `pytorch_model.bin` and `tf_model.h5` are recorded for provenance, never staged
-- Preprocessing: the snapshot's `ConvNextImageProcessor` settings (bicubic resize to 256 px, centre crop 224, ImageNet mean/std), re-implemented with torchvision and tested against the processor
+- Preprocessing: the snapshot's `ConvNextImageProcessor` settings (bicubic resize to 256 px, centre crop 224, ImageNet mean/std), re-implemented with torchvision and tested against `ConvNextImageProcessorPil` (transformers 5 loads `ConvNextImageProcessor` on its torchvision backend, which resizes slightly differently; the PIL class reproduces the 4.57.6 processor's output)
 - Tutorial sample: `Cleanlab/cifar-10-subset` at commit `bb5a7aabf1d14d2d1e3e49d0d8f917bda3622f75` (MIT), `frog` and `truck` folders
 
 ## Quick start
