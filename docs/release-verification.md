@@ -4,7 +4,9 @@
 
 The upstream snapshot is pinned to `f4db009e63145e02b3c075aa64d90ce41bcca4b1` and the notebook is regenerated with that revision and manifest, so it can run. One default-path execution is recorded below (2026-09-26, Kaggle T4); it completed only after a manual restart following the install cell, so it is **not a one-pass `Run all` and not promotion evidence**. Since 2026-10-04 (review fixes CN2-M1..M5, CN2-m1..m2) the notebook builds an isolated `uv` Python 3.12.12 environment from the hash-locked `tutorials/requirements-colab.lock.txt` (Linux x86_64 runtimes only), splits the sample by duplicate group and reports counts with 95% Wilson intervals; that revision (commit `5570b65` / blob `042c899984467b2f`) then ran in one pass with no restart on a fresh Colab Tesla T4 through the Colab CLI on 2026-10-04 (16/16 code cells, 0 errors; record below). Release step 7 (REL12) has not been exercised, so the status stays `Candidate`.
 
-**Current status (REL14, 2026-11-07): Candidate.** The current blob is `e2d169c3` (`main` at `a0f35e3`, PR #7, the lock-header text naming pillow 13.0.0). It differs from `08ef4efc` only in lock-header text (`git diff 6e4dd0e a0f35e3 -- tutorials/convnextv2_classification_colab.ipynb`): the header of `requirements-colab.lock.txt` and its copy in the install cell now name pillow 13.0.0 instead of 11.3.0, so the install cell's `LOCK_SHA256` changed, and the generator revision stamps moved from `0fdd6924075d` to `b5da536e1806`; no locked pin changed. On 2026-11-07 its default path (16/16 code cells, exit 0, 0 errors, one pass, no restart) and its scripted DAT20 refusal (one `Refused:` line at cell `convnextv2_classification-33`, no traceback) passed on a hosted Colab Tesla T4 (Colab CLI sequential execution, not a browser `Run all`; see "REL14 hosted runs of blob `e2d169c3` (2026-11-07)"). The remaining gates are REL12 (a hosted BYOD run with an accepted input) and REL2 (a browser run of the interactive journeys). Every earlier blob named below is history (REL14), including `08ef4efc` (`main` at `6e4dd0e`, the lock-upgrade revision of PRs #5 and #6), which was the current blob on 2026-11-03: its default path and its scripted DAT20 refusal passed on a hosted Colab Tesla T4 on 2026-11-02.
+**Current status (2026-12-09, transformers 5.20.2): Candidate.** The current blob is `92e4c8f1` (`314ea29` on branch `deps/transformers-5.20.2`: transformers 5.20.2 and huggingface-hub 1.32.0, the hashed lock recompiled). On 2026-12-09 its default path (16/16 code cells, exit 0, 0 errors, one pass, no restart) passed on a hosted Colab Tesla T4 (Colab CLI sequential execution, not a browser `Run all`), and every printed metric line equals the 2026-11-07 transformers 4.57.6 run of `e2d169c3`; its scripted DAT20 refusal was not re-run for this blob. See "Hosted Colab T4 run of blob `92e4c8f1` under transformers 5.20.2 (2026-12-09)". Blob `5a5a1e90` (`main` at `f042843`, the filelock 4.3.3 lock bump of PR #9) has no hosted run recorded. The remaining gates are REL12 (a hosted BYOD run with an accepted input) and REL2 (a browser run of the interactive journeys). Every earlier blob named below is history (REL14).
+
+**History (REL14, 2026-11-07, transformers 4.57.6): Candidate.** The then-current blob was `e2d169c3` (`main` at `a0f35e3`, PR #7, the lock-header text naming pillow 13.0.0). It differs from `08ef4efc` only in lock-header text (`git diff 6e4dd0e a0f35e3 -- tutorials/convnextv2_classification_colab.ipynb`): the header of `requirements-colab.lock.txt` and its copy in the install cell now name pillow 13.0.0 instead of 11.3.0, so the install cell's `LOCK_SHA256` changed, and the generator revision stamps moved from `0fdd6924075d` to `b5da536e1806`; no locked pin changed. On 2026-11-07 its default path (16/16 code cells, exit 0, 0 errors, one pass, no restart) and its scripted DAT20 refusal (one `Refused:` line at cell `convnextv2_classification-33`, no traceback) passed on a hosted Colab Tesla T4 (Colab CLI sequential execution, not a browser `Run all`; see "REL14 hosted runs of blob `e2d169c3` (2026-11-07; history, REL14)"). The remaining gates are REL12 (a hosted BYOD run with an accepted input) and REL2 (a browser run of the interactive journeys). Every earlier blob named below is history (REL14), including `08ef4efc` (`main` at `6e4dd0e`, the lock-upgrade revision of PRs #5 and #6), which was the current blob on 2026-11-03: its default path and its scripted DAT20 refusal passed on a hosted Colab Tesla T4 on 2026-11-02.
 
 ## Automatic coverage (static and unit, every pull request)
 
@@ -193,7 +195,7 @@ This run says nothing about the 1 cut cell, which did not run in it.
 
 Not exercised by these runs: an accepted BYOD input (REL12) and a browser `Run all` of the interactive journeys (REL2).
 
-### REL14 hosted runs of blob `e2d169c3` (2026-11-07)
+### REL14 hosted runs of blob `e2d169c3` (2026-11-07; history, REL14)
 
 These 2 runs executed main `a0f35e3e6d9a83b77914a54511bb09d5c86c67ab` (`tutorials/convnextv2_classification_colab.ipynb` blob `e2d169c38e397efc8a6f1df564a861010fd8ef54`) as Colab CLI sequential executions (`colab exec -f`) on fresh Colab Tesla T4 VMs (session `suite-convnextv2-a0f35e3-1003`), not a browser `Run all`. Colab CLI 0.7.5 (the runner's installed version, read after the runs; `exec.log` does not record it). The saved notebooks have no execution counts; cell order is taken from `exec.log`. Each `run_summary.json` records the commit and notebook blob above, `verdict` `PASS`, `exec_exit_code` 0, `input_unchanged` true and `stop_verified` true (the VM was released); the SHA-256 of each executed notebook equals the summary's `executed_sha256`. Local paths in the exec logs are redacted byte-wise to `<local-run-dir>`; the notebooks and summaries carried none.
 
@@ -240,3 +242,37 @@ This run says nothing about the 1 cut cell, which did not run in it.
 | `convnextv2_classification_colab_a0f35e3_colab-cli-t4_refusal_run_copy.ipynb` | `72ea776b2027cde8bbcb6c550d74ad93910b78c38fe99c805aeaf2fdcb2ff3b3` | `72ea776b2027cde8bbcb6c550d74ad93910b78c38fe99c805aeaf2fdcb2ff3b3` (unchanged, no local path) |
 
 Not exercised by these runs: an accepted BYOD input (REL12) and a browser `Run all` of the interactive journeys (REL2).
+
+### Hosted Colab T4 run of blob `92e4c8f1` under transformers 5.20.2 (2026-12-09)
+
+This run executed `314ea299f01eb6a4360318b89cbeb374bc595649` on branch `deps/transformers-5.20.2` (`tutorials/convnextv2_classification_colab.ipynb` blob `92e4c8f127ac5cd0e83d6c502270ab611fa24c41`) as a Colab CLI sequential execution (`colab exec -f`) on a fresh Colab Tesla T4 VM (session `suite-convnextv2-314ea29-1003`), not a browser `Run all`. The Colab CLI version is not recorded (`exec.log` and `run_summary.json` do not record it). The saved notebook has no execution counts; cell order is taken from `exec.log`. `run_summary.json` records the commit and notebook blob above, `verdict` `PASS`, `exec_exit_code` 0, no errors, `input_unchanged` true and `stop_verified` true (the VM was released); the SHA-256 of the executed notebook equals the summary's `executed_sha256`. Local paths in the exec log are redacted byte-wise to `<local-run-dir>`; the notebook and summary carried none.
+
+It differs from `e2d169c3` in the pins and the hashed lock: the filelock 4.3.3 lock bump (PR #9, blob `5a5a1e90` at `main` `f042843`, which has no hosted run recorded) and the transformers 5.20.2 move (`c552d82`, regenerated at `314ea29`), in which `transformers` 4.57.6 → 5.20.2, `huggingface-hub` 0.36.2 → 1.32.0 and `tokenizers` 0.22.2 → 0.23.3 move, the httpx/typer/pydantic stack (16 packages) is added, and `requests`, `urllib3` and `charset-normalizer` drop out. The carried source revision moved to `530c6db`; the carried modules' `module_sha256` (`5f3e608a7a84…`) is unchanged. The runs of `e2d169c3` above are history for this blob (REL14).
+
+| Date (UTC) | Commit / notebook blob | Executor | Path exercised | Code cells | Wall time | Outcome |
+|---|---|---|---|---:|---:|---|
+| 2026-12-09 08:24 | `314ea29` / `92e4c8f1` | Colab CLI sequential execution (`colab exec -f`, version not recorded), fresh Colab Tesla T4 | default settings, no overrides | 16/16 | 180.8 s | **One pass, no restart, 0 errors**; [retained evidence](execution-evidence/2026-12-09/) |
+
+Lines printed by the default run (quoted from the executed notebook):
+
+```text
+{'verified_files': 4, 'revision': 'f4db009e63145e02b3c075aa64d90ce41bcca4b1'}
+method                         correct  accuracy      95% Wilson  balanced
+majority class                   30/60     0.500  [0.377, 0.623]     0.500
+zero-shot ImageNet mapping       60/60     1.000  [0.940, 1.000]     1.000
+untrained two-class head         52/60     0.867  [0.758, 0.931]     0.867
+fine-tuned                       59/60     0.983  [0.911, 0.997]     0.983
+{'correct': 60, 'n': 60, 'accuracy': 1.0, 'wilson_95': [0.9398, 1.0], 'balanced_accuracy': 1.0}
+```
+
+Compared line by line with the printed output of the 2026-11-07 default run of blob `e2d169c3` under transformers 4.57.6 (`execution-evidence/2026-11-07/convnextv2_classification_colab_a0f35e3_colab-cli-t4_default.ipynb`), every printed metric line is identical: the zero-shot and fine-tuned accuracies, every epoch loss and every per-image score. The other differences are: `locked_packages` 59 here, 46 then (huggingface-hub 1.x adds httpx and its dependencies and drops requests); the runtime line's `transformers` `5.20.2` (then `4.57.6`) and the carried `repository_revision` `530c6db` (then `b5da536`); `setup_seconds` 68 (then 60) and `train_seconds` 31.4 (then 31.0); process ids and object addresses; one added `huggingface_hub` warning about unauthenticated requests to the Hub; the SHA-256 of the saved adapter `outputs/convnextv2_adapter.safetensors` (`11648d0aad3d…` here, `eeadeaad891f…` then; same size, 111,496,184 bytes); and the size of `convnextv2_classification_result.json` (13,405 bytes here, 13,400 then). The cause of that 5-byte difference was not established: the notebook prints the file's size, not its contents.
+
+Not exercised by this run: the scripted DAT20 refusal (not re-run for this blob), an accepted BYOD input (REL12) and a browser `Run all` of the interactive journeys (REL2).
+
+| File (under `docs/execution-evidence/2026-12-09/`) | Captured SHA-256 | Committed SHA-256 |
+|---|---|---|
+| `convnextv2_classification_colab_314ea29_colab-cli-t4_default.ipynb` | `a5e9dd21ed62feab4f3fe1e25766bebea20f0c6fa5d84014518e076f28202dfa` | `a5e9dd21ed62feab4f3fe1e25766bebea20f0c6fa5d84014518e076f28202dfa` (unchanged, no local path) |
+| `convnextv2_classification_colab_314ea29_colab-cli-t4_default_exec.log` | `45989eca8d628e3d9b27e16f19ce34d7bccb9eb4f9de4aefc45fb1ad6bb3d959` | `c2c5cd5fe963ea09fc2aa2536d0cd68a4f4b5f37d52ee38d73571149f7cd130b` (2 local-path replacements) |
+| `convnextv2_classification_colab_314ea29_colab-cli-t4_default_run_summary.json` | `4ab6027328bb3a4238b06710c09fad5fb5bbf91f36c6cf311632746b0add6d80` | `4ab6027328bb3a4238b06710c09fad5fb5bbf91f36c6cf311632746b0add6d80` (unchanged, no local path) |
+
+The summary's `executed_file` names the run directory's `_output` file; it is committed under the `_default` name above.
